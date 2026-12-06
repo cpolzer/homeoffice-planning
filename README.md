@@ -71,5 +71,13 @@ bit, hardwax oil, rack screws and power strips (see the
 - [Cut list](docs/cut-list.md)
 - [Hardware list and assembly order](docs/hardware-list.md)
 - [Design description](docs/superpowers/specs/2026-12-06-desk-rack-design.md)
-- [SolidCraft model](cad/desk-rack.sc)
+- [SolidCraft model, with the drawing sheets](cad/desk-rack.sc)
 - [STEP export](cad/desk-rack.step)
+
+## Updating the pictures
+
+After changing and saving the model, run
+[`scripts/export-images.sh`](scripts/export-images.sh). It needs
+`solidcraft-cli` and ImageMagick. Then check the pictures: the sheet and view
+sizes are fixed, so a much larger model may no longer fit. The text, prices,
+cut list and `cad/desk-rack.step` are not updated by the script.
