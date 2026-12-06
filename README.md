@@ -4,6 +4,10 @@ A self-built unit for a 1200 × 900 desk, in 18 mm birch plywood. The monitor
 stands on top. It holds two 4 HE racks, a Mac mini, a small switch and the power
 connections, with room below the middle shelf for a keyboard or a 2 HE drawer.
 
+The model and drawings were created with
+[SolidCraft](https://solidcraft.io/), a free, open-source parametric 3D CAD
+program ([source on GitHub](https://github.com/tangency-labs/solidcraft)).
+
 | | |
 |---|---|
 | Size | 1422 wide × 380 deep × 216 high (mm), plus rubber feet |
