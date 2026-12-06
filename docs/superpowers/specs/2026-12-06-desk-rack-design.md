@@ -93,13 +93,21 @@ Not to scale.
 
 ## Parts
 
-| Part | Qty | Size (L × W × T) |
-|---|---|---|
-| Top | 1 | 1422 × 380 × 18 |
-| Bottom | 1 | 1422 × 380 × 18 |
-| Upright | 4 | 380 × 180 × 18 |
-| Middle shelf | 1 | 450 × 320 × 18 |
-| Rear strip | 1 | 450 × 60 × 18 |
+All 8 boards are 18 mm birch plywood. "Upright" and "side panel" mean the same part.
+
+| Part | Qty | Size (L × W × T) | Notes |
+|---|---|---|---|
+| Top | 1 | 1422 × 380 × 18 | |
+| Bottom | 1 | 1422 × 380 × 18 | |
+| Side panel (upright), outer | 2 | 380 × 180 × 18 | no holes |
+| Side panel (upright), inner | 2 | 380 × 180 × 18 | 50 hole: centre 330 from front edge, 40 from bottom edge |
+| Middle shelf | 1 | 450 × 320 × 18 | |
+| Rear strip | 1 | 450 × 60 × 18 | |
+
+**Real sheet thickness:** "18 mm" plywood often measures slightly differently.
+Measure the sheet before cutting top and bottom. To keep the 450 openings, set
+`T` in the model to the measured value and `W` to 1350 + 4 × `T`, then cut top
+and bottom to that width. The total height becomes 180 + 2 × `T`.
 
 ## Layout
 
