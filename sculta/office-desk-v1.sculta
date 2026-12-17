@@ -1,0 +1,54 @@
+units("m")
+
+# --- room shell (reference only) ---
+room_w = 2.80
+room_d = 1.90
+room_h = 2.40
+
+wall_back = box(room_w, 0.05, room_h, at=(room_w/2, -0.025, room_h/2))
+  | mat("wall", color=(0.85,0.85,0.85), alpha=0.3)
+wall_left = box(0.05, room_d, room_h, at=(-0.025, room_d/2, room_h/2))
+  | mat("wall", color=(0.85,0.85,0.85), alpha=0.3)
+floor = box(room_w, room_d, 0.02, at=(room_w/2, room_d/2, -0.01))
+  | mat("floor", color=(0.55,0.42,0.32), roughness=0.8)
+
+# --- desk parameters ---
+desk_depth = 0.75     # main + return leg worktop depth
+desk_thick = 0.03
+sit_h = 0.72          # mid-travel render height (lift travels ~0.65-1.25 m)
+leg_spacing = 1.10    # reused lift frame leg spacing
+
+return_len = room_d - desk_depth
+
+_main_top = box(room_w, desk_depth, desk_thick, at=(room_w/2, desk_depth/2, sit_h - desk_thick/2))
+_return_top = box(desk_depth, return_len, desk_thick, at=(desk_depth/2, desk_depth + return_len/2, sit_h - desk_thick/2))
+desktop = union([_main_top, _return_top])
+  | mat("oak_ply", color=(0.72,0.58,0.42), roughness=0.55)
+
+leg_h = sit_h - desk_thick
+_legx0 = room_w/2 - leg_spacing/2
+_legx1 = room_w/2 + leg_spacing/2
+lift_legs = [box(0.06,0.06,leg_h, at=(lx, desk_depth/2, leg_h/2)) for lx in [_legx0,_legx1]]
+  | mat("steel", color=(0.15,0.15,0.17), metallic=0.8, roughness=0.3)
+
+# --- storage: door cabinet under the return leg, at the corner ---
+cab_w = desk_depth
+cab_d = 0.70
+cab_h = leg_h
+cabinet = box(cab_w, cab_d, cab_h, at=(cab_w/2, desk_depth + cab_d/2, cab_h/2))
+  | mat("cabinet_white", color=(0.92,0.92,0.90), roughness=0.5)
+
+# --- tabletop rack box (scaled down from the homeoffice-planning repo design) ---
+rack_w = 0.48
+rack_d = 0.38
+rack_h = 0.216
+rack_box = box(rack_w, rack_d, rack_h, at=(desk_depth/2, desk_depth + 0.24, sit_h + rack_h/2))
+  | mat("birch_ply", color=(0.82,0.70,0.50), roughness=0.55)
+
+# --- iLoud MTM MKII monitors flanking the rack, on the main leg ---
+mon_w = 0.13
+mon_d = 0.16
+mon_h = 0.264
+_monL = box(mon_w, mon_d, mon_h, at=(room_w/2 - 0.55, 0.09, sit_h + mon_h/2))
+_monR = box(mon_w, mon_d, mon_h, at=(room_w/2 + 0.55, 0.09, sit_h + mon_h/2))
+monitors = union([_monL, _monR]) | mat("speaker_black", color=(0.05,0.05,0.05), roughness=0.4)
