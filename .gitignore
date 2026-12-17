@@ -1,1 +1,37 @@
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node (npx sculta-3d caches globally, but a local install would land here)
+node_modules/
+npm-debug.log*
+
+# Sculta scratch output: session journals (sculta-mcp --log) and throwaway renders.
+# Curated renders/exports in sculta/renders/ stay tracked.
+*.jsonl
+sculta/tmp/
+sculta/scratch/
+
+# Blender autosave/backup files (from .blend exports opened in Blender)
+*.blend1
+*.blend2
+
+# draw.io backups and lock files
+*.drawio.bkp
+.$*.bkp
+.$*.dtmp
+
+# CAD/slicer temp files
+*.tmp
+*.bak
