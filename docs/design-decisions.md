@@ -1,7 +1,7 @@
 # Design decisions
 
 What was planned for the office desk, why, and what the 3D model showed along the way.
-The current state is v5. See the [README](../README.md) for renders and the dimension table.
+The current state is v6. See the [README](../README.md) for renders and the dimension table.
 
 ## Starting point
 
@@ -26,32 +26,39 @@ From the sketch. The 49" screen and your sitting position are centred on the 2.8
 1.40 m), so the lift desk sits from 0.80 to 2.00 m. The fixed wings and the return leg are built in
 and don't move.
 
-### The wings are as deep as the lift desk
-The sketch draws every part of the main wall at the same depth. The existing lift top is 0.80 m
-deep and sits 3 cm from the wall (cable gap), so the wings are 0.83 m deep and the front edge is
-one straight line.
-*Open:* the sketch suggests 0.60 m for the lift desk too. That would leave only about 20 cm in front
-of the rack unit, so 0.80 m was kept.
+### The wings are 0.60 m deep, the lift desk stays 0.80 m
+In v4/v5 the wings were as deep as the lift desk (0.83 m including the cable gap). In v6 they are
+0.60 m, marked yellow in the sketch. The lift desk is still drawn deeper there, so it keeps its
+existing 0.80 m top and sticks out 23 cm in front of the wings. That leaves enough room in front of
+the rack unit for the keyboard.
+
+### The left wing is open below
+From the sketch ("only work space, no drawers below"): nothing goes under the left wing, so the
+corner of the return leg stays reachable. Because the lift desk is centred (0.80–2.00 m) and the
+return leg is 0.60 m deep, the left wing is only about 0.19 m wide past the return leg. In practice
+it's a bridge between the return leg and the lift desk. The sketch draws it wider, but it isn't to
+scale.
 
 ### The return leg runs the full 2.60 m and has no leg space
 From the sketch ("no leg space") and the corrected room size: 2.60 m along the left wall, of which
-about 1.77 m sticks out beyond the main desk. It's 0.60 m deep, standard cabinet depth.
+2.00 m sticks out beyond the 0.60 m wings. It's 0.60 m deep, standard cabinet depth.
 
 ### Storage layout under the return leg
 All fronts face into the room. From the main wall outward:
 
-1. **Corner (0.00–0.83 m):** blind corner behind a removable service panel, for the UPS, power
-   strips and cable slack. It's only reachable through the gap between the return leg and the lift
-   frame, so it holds gear you rarely touch.
-2. **19" rack bay (0.83–1.39 m):** about 0.56 m wide (19" needs about 0.53 m outside with 18 mm
-   sides), about 14U under the 0.71 m carcass, smoked-glass door. It's placed just past the corner
-   so its door doesn't hit the left lift leg, which it would in the corner. Hinge it on the room
-   side.
-3. **Drawers (1.39–1.99 m):** four wide drawers ("drawers on the left side, mixed with the rack").
-4. **Door cabinet (1.99–2.60 m):** fills the extra length the 2.60 m wall gave.
+1. **Corner (0.00–0.60 m):** behind a removable service panel, for the UPS, power strips and cable
+   slack. You reach it through the open space under the left wing, but the left lift leg is only
+   about 21 cm in front of it, so a door there would open only about 50°. It holds gear you rarely
+   touch.
+2. **19" rack bay (0.60–1.16 m):** about 0.56 m wide (19" needs about 0.53 m outside with 18 mm
+   sides), about 14U under the 0.71 m carcass, smoked-glass door hinged on the room side. Its door
+   now swings partly under the corner of the lift desk. Checked in the model: it opens 90°, clearing
+   the lift foot by 1 cm and the underside of the lift top by 4 mm at the lowest lift height.
+3. **Drawers (1.16–1.76 m):** four wide drawers ("drawers on the left side, mixed with the rack").
+4. **Two-door cabinet (1.76–2.60 m):** fills the rest of the wall.
 
-The right wing gets a two-door cabinet with shelves. The sketch doesn't say what goes there; this
-is the modeller's call.
+The right wing gets a two-door cabinet with shelves (0.78 wide, 0.58 deep). The sketch doesn't say
+what goes there; this is the modeller's call.
 
 ### Desk rack unit at full size, on the lift desk
 The repo design was built for a 1.20 m desk with the screen on top: 1422 mm wide, which overhangs
@@ -89,16 +96,21 @@ its ends unless the lift top got wider (about 1.60 m).
   2 × 1.7 kg stands) on 18 mm birch over the uprights.
 - **Ceiling:** at the lift's highest setting (1.25 m) the speaker tops reach about 2.04 m, which
   leaves 36 cm.
-- **Clearances in v5:** speaker to screen 9 cm, speaker to wall 9 cm, lift desk to wings 1 cm.
+- **Clearances in v6:** speaker to screen 9 cm, speaker to wall 9 cm, lift desk to wings 1 cm,
+  rack-bay door swing to the lift foot 1 cm and to the lift top 4 mm (at the lowest lift height).
+- **Rack-bay door and the lift frame:** the model's lift frame is simplified (two columns, feet,
+  one crossbar). Real frames often have side brackets under the top near the legs. If yours does,
+  the rack-bay door's top corner could touch it when the lift is at its lowest, so check on site.
 
 ## Open questions
 
 1. Exact 49" monitor model. The model uses an approximation: about 1.21 m arc, 0.36 m high, 1800R,
    bottom 0.11 m above the rack unit. Its height decides how far above it the speakers show.
 2. Door or window on the far end wall, where the return leg now ends?
-3. Lift desk depth: 0.80 m (current) or 0.60 m as drawn?
-4. Lift frame: actual minimum and maximum height, and the leg/bracket layout under the top.
-5. Real depth of the 4HE gear in the rack unit's outer bays (clamp jaw clearance).
+3. Lift frame: actual minimum and maximum height, and the leg/bracket layout under the top.
+4. Real depth of the 4HE gear in the rack unit's outer bays (clamp jaw clearance).
+
+Settled: the lift desk stays 0.80 m deep while the wings are 0.60 m (v6).
 
 ## Version history
 
@@ -109,3 +121,4 @@ its ends unless the lift top got wider (about 1.60 m).
 | v3 | Rebuilt from the hand sketch: lift desk centred with fixed wings, 0.60 m return leg with no leg space, storage modules, rack unit + 49" screen on the lift desk, speakers on the wings. First renders came out mirrored (return leg on the right); fixed with a flip step at the end of the file |
 | v4 | Room corrected to 2.60 m along the left wall: return leg runs the full length, wings as deep as the lift desk, door cabinet added at the end of the return leg |
 | v5 | Speakers on Roadworx clamp stands on the rack unit's open back, above the screen; rack unit and screen moved 12 cm forward |
+| v6 | Wings 0.60 m deep (yellow in the sketch), lift desk stays 0.80 m and sticks out in front; left wing open below for access to the return leg's corner; return leg storage shifted (corner 0.60 m, two-door cabinet at the end); rack-bay door swing checked against the lift frame |

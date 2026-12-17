@@ -24,7 +24,7 @@ npx -y sculta-3d spec                       # language reference (short)
 npx -y sculta-3d spec --topic scene         # topics: deform | curves | uv | remesh | scene
 npx -y sculta-3d eval --strict --scene --out x.glb --render x.png file.sculta
 npx -y sculta-3d eval --strict --scene --view top|iso|front|back|left|right --render x.png file.sculta
-scripts/render.sh v5                        # sit/stand/top/iso/front for one version, then opens them
+scripts/render.sh v6                        # sit/stand/top/iso/front for one version, then opens them
 ```
 
 - Always pass `--scene` (otherwise only the last part is exported) and `--strict`.
@@ -67,7 +67,8 @@ scripts/render.sh v5                        # sit/stand/top/iso/front for one ve
 - The lift desk must never go below the fixed wings (0.74 m): the rack unit overhangs them by 111 mm.
 - Speakers sit on clamp stands on the rack unit's top board, with the lower jaw inside the outer 4HE
   bays. Rack gear must leave about 7 cm free at the back of those bays.
-- The return leg has no leg space, and its fronts face into the room. Doors in the corner would hit
-  the left lift leg.
+- The return leg has no leg space, and its fronts face into the room. The left wing stays open below
+  so the return leg's corner is reachable. Doors in the corner would hit the left lift leg (about
+  50° max), and the rack-bay door swings under the lift desk corner (checked with `clearance`).
 - Keep README's dimension table, renders and `docs/design-decisions.md` (decisions, findings, open
   questions, version history) up to date whenever a new version becomes current.

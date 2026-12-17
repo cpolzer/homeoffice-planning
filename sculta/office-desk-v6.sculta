@@ -1,0 +1,200 @@
+units("m")
+# v6 — wings (yellow in the sketch) only 0.60 deep; left wing open below so the corner of the
+# return leg stays reachable. Lift desk stays 0.80 deep and sticks out in front of the wings.
+# Speakers on Roadworx clamp stands on the rack unit (open back), visible above the screen.
+# Room: left wall 2.60 m. Lift desk centered, 0.60 m return leg along
+# the full 2.60 m left wall with no leg space (storage below, 2.00 m beyond the wings).
+# Coordinates: x along the 2.80 m main wall from the left corner (as seen sitting at the desk),
+# y = distance from the main wall while building, z up. A flip at the end puts the main wall at
+# y = room_d so the seated view direction is +y (Sculta's front view = your view).
+
+lift_h = 0.74      # lift desktop surface height (compact frame ~0.65-1.25)
+head_z = 1.17      # ear height marker (seated ~1.17, standing ~1.60)
+
+room_w = 2.80
+room_d = 2.60      # left wall length
+room_h = 2.40
+
+fix_h = 0.74       # fixed wings + return leg surface height
+top_t = 0.03
+gap = 0.01         # gap between lift top and fixed wings
+wall_gap = 0.03    # cable gap behind the lift top
+
+lift_w = 1.20      # reused lift desktop
+lift_d = 0.80
+lift_x0 = room_w/2 - lift_w/2
+lift_x1 = room_w/2 + lift_w/2
+
+fix_d = 0.60       # fixed wing depth (yellow in the sketch); the lift desk sticks out in front
+desk_front = wall_gap + lift_d   # front edge of the lift desk (0.83)
+ret_d = 0.60       # return leg depth
+carc_h = fix_h - top_t
+
+# --- room shell (reference) ---
+wall_back = box(room_w, 0.05, room_h, at=(room_w/2, -0.025, room_h/2))
+  | mat("wall", color=(0.85,0.85,0.85), alpha=0.3)
+wall_left = box(0.05, room_d, room_h, at=(-0.025, room_d/2, room_h/2))
+  | mat("wall", color=(0.85,0.85,0.85), alpha=0.3)
+floor = box(room_w, room_d, 0.02, at=(room_w/2, room_d/2, -0.01))
+  | mat("floor", color=(0.55,0.42,0.32), roughness=0.8)
+
+# --- lift section (existing 1.20 x 0.80 top on reused frame, legs ~1.10 apart) ---
+lift_top = box(lift_w, lift_d, top_t, at=(room_w/2, wall_gap + lift_d/2, lift_h - top_t/2))
+  | mat("oak_lift", color=(0.66,0.52,0.38), roughness=0.55)
+
+leg_top = lift_h - top_t
+ly = wall_gap + lift_d/2
+_legs = [box(0.07, 0.07, leg_top - 0.02, at=(lx, ly, 0.02 + (leg_top - 0.02)/2)) for lx in [room_w/2 - 0.55, room_w/2 + 0.55]]
+_feet = [box(0.08, 0.70, 0.03, at=(lx, ly, 0.015)) for lx in [room_w/2 - 0.55, room_w/2 + 0.55]]
+_bar = box(1.10, 0.05, 0.05, at=(room_w/2, ly, leg_top - 0.03))
+lift_frame = union(_legs + _feet + [_bar])
+  | mat("steel", color=(0.15,0.15,0.17), metallic=0.8, roughness=0.3)
+
+# --- fixed tops: left wing + return leg as one L piece, right wing separate ---
+wl = lift_x0 - gap
+wr0 = lift_x1 + gap
+fixed_tops = [extrude2d([(0,0), (wl,0), (wl,fix_d), (ret_d,fix_d), (ret_d,room_d), (0,room_d)], fix_h - top_t, fix_h),
+              box(room_w - wr0, fix_d, top_t, at=((wr0 + room_w)/2, fix_d/2, fix_h - top_t/2))]
+  | mat("oak_fixed", color=(0.72,0.58,0.42), roughness=0.55)
+
+# --- storage under the return leg (fronts face +x, into the room) ---
+# corner (under the wing depth): UPS / power hub behind a removable service panel, reached
+# through the open space under the left wing (no cabinet there)
+# then: 19" rack bay (~14U internal height, smoked door), 4 wide drawers, 2-door cabinet
+corner_len = fix_d
+rack_len = 0.56
+drw_len = 0.60
+door_len = room_d - corner_len - rack_len - drw_len
+y_rack0 = corner_len
+y_drw0 = y_rack0 + rack_len
+y_door0 = y_drw0 + drw_len
+carcass = [box(ret_d - 0.02, room_d, carc_h, at=((ret_d - 0.02)/2, room_d/2, carc_h/2)),
+           box(room_w - wr0 - 0.01, fix_d - 0.02, carc_h, at=((wr0 + 0.01 + room_w)/2, (fix_d - 0.02)/2, carc_h/2))]
+  | mat("cab_white", color=(0.90,0.90,0.88), roughness=0.5)
+
+fx = ret_d - 0.01
+service_panel = box(0.02, corner_len - 0.006, carc_h - 0.006, at=(fx, corner_len/2, carc_h/2))
+  | mat("service_grey", color=(0.70,0.70,0.68), roughness=0.5)
+rack_door = box(0.02, rack_len - 0.006, carc_h - 0.006, at=(fx, y_rack0 + rack_len/2, carc_h/2))
+  | mat("smoked", color=(0.12,0.12,0.14), alpha=0.75, roughness=0.2)
+dh = (carc_h - 0.015) / 4
+drawer_fronts = [box(0.02, drw_len - 0.006, dh, at=(fx, y_drw0 + drw_len/2, 0.003 + dh/2 + k*(dh + 0.003))) for k in range(4)]
+  | mat("front_white", color=(0.97,0.97,0.95), roughness=0.45)
+side_doors = [box(0.02, door_len/2 - 0.0045, carc_h - 0.006, at=(fx, y_door0 + 0.003 + (door_len/2 - 0.0045)/2 + k*(door_len/2 - 0.0015), carc_h/2)) for k in range(2)]
+  | mat("front_white", color=(0.97,0.97,0.95), roughness=0.45)
+
+# --- right wing: door cabinet facing the room (+y), 2 doors ---
+dw = (room_w - wr0 - 0.01 - 0.009) / 2
+cab_doors = [box(dw, 0.02, carc_h - 0.006, at=(wr0 + 0.01 + 0.003 + dw/2 + k*(dw + 0.003), fix_d - 0.01, carc_h/2)) for k in range(2)]
+  | mat("front_white", color=(0.97,0.97,0.95), roughness=0.45)
+
+# --- desk rack unit from homeoffice-planning repo: 1422 x 380 x 216, 3 bays of 450 ---
+rk_w = 1.422
+rk_d = 0.38
+rk_h = 0.216
+rk_y0 = 0.15      # rack unit back edge, moved forward: room for the speaker clamp plates + rear ports
+rk_y = rk_y0 + rk_d/2
+_bays = [box(0.45, 0.6, 0.18, at=(room_w/2 + (k - 1)*0.468, rk_y, lift_h + 0.108)) for k in range(3)]
+desk_rack = box(rk_w, rk_d, rk_h, at=(room_w/2, rk_y, lift_h + rk_h/2))
+  | cut(_bays)
+  | mat("birch", color=(0.84,0.72,0.52), roughness=0.55)
+mid_shelf = box(0.45, 0.32, 0.018, at=(room_w/2, rk_y0 + rk_d - 0.16, lift_h + 0.108))
+  | mat("birch", color=(0.84,0.72,0.52), roughness=0.55)
+rack_gear = [box(0.44, 0.30, 0.175, at=(room_w/2 + s*0.468, rk_y + 0.03, lift_h + 0.018 + 0.0885)) for s in [-1, 1]]
+  | mat("gear_black", color=(0.08,0.08,0.09), metallic=0.5, roughness=0.4)
+
+# --- 49" 32:9 curved monitor (approx. 1.21 m arc, 0.36 m tall, R=1.8 m) on the rack unit ---
+rk_top = lift_h + rk_h
+mon_R = 1.8
+span = 1.21 / mon_R
+mon_y = rk_y0 + 0.21
+cy = mon_y + mon_R
+back_arc = [(room_w/2 + (mon_R + 0.03)*sin(-span/2 + span*i/16), cy - (mon_R + 0.03)*cos(-span/2 + span*i/16)) for i in range(17)]
+front_arc = [(room_w/2 + mon_R*sin(span/2 - span*i/16), cy - mon_R*cos(span/2 - span*i/16)) for i in range(17)]
+screen = extrude2d(back_arc + front_arc, rk_top + 0.11, rk_top + 0.47)
+  | mat("screen", color=(0.05,0.06,0.08), roughness=0.2)
+screen_stand = [box(0.30, 0.22, 0.015, at=(room_w/2, mon_y - 0.02, rk_top + 0.0075)),
+                box(0.08, 0.04, 0.27, at=(room_w/2, mon_y - 0.06, rk_top + 0.145))]
+  | mat("stand_grey", color=(0.35,0.35,0.37), metallic=0.6, roughness=0.35)
+
+# --- iLoud MTM MKII on Roadworx Monitor Speaker Stand Clamp (max 45 mm board, plate 220x180,
+#     height 300-375 mm, tilt +/-10 deg). Clamped to the rack unit's top board from its open back,
+#     lower jaw inside the outer 19" bays, so speakers ride with the lift and show above the screen ---
+clamp_h = 0.30            # plate height above the rack top (lowest of the 4 steps)
+spk_dx = 0.56             # half spacing -> ~equilateral stereo triangle
+pole_y = rk_y0 + 0.04     # pole ~4 cm in from the rack's back edge
+ear_y = desk_front + 0.30
+tilt = 10                 # stand maximum
+toe = atan2(spk_dx, ear_y - pole_y) * 180 / pi
+tr = tilt * pi / 180
+h_ps = 0.138              # plate centre -> speaker centre along the tilted axis
+plate_z = rk_top + clamp_h - 0.005
+bd = rk_top - 0.018       # underside of the rack top board
+
+def sx(s) = room_w/2 + s*spk_dx
+def ar(s) = s*toe*pi/180
+def spk(s) = box(0.13, 0.16, 0.264) | rot(-tilt, 0, 0) | rot(0, 0, s*toe) | move(sx(s) - h_ps*sin(tr)*sin(ar(s)), pole_y + h_ps*sin(tr)*cos(ar(s)), plate_z + h_ps*cos(tr))
+def drv(s) = union([cyl(0.045, 0.02, axis=y, at=(0, 0.085, dz)) for dz in [-0.075, 0.075]] + [cyl(0.02, 0.02, axis=y, at=(0, 0.085, 0))]) | rot(-tilt, 0, 0) | rot(0, 0, s*toe) | move(sx(s) - h_ps*sin(tr)*sin(ar(s)), pole_y + h_ps*sin(tr)*cos(ar(s)), plate_z + h_ps*cos(tr))
+def plate(s) = box(0.22, 0.18, 0.01) | rot(-tilt, 0, 0) | rot(0, 0, s*toe) | move(sx(s), pole_y, plate_z)
+def mount(s) = union([box(0.06, 0.07, 0.012, at=(sx(s), rk_y0 + 0.018, rk_top + 0.006)), box(0.058, 0.011, 0.041, at=(sx(s), rk_y0 - 0.0095, bd + 0.0075)), box(0.06, 0.07, 0.015, at=(sx(s), rk_y0 + 0.018, bd - 0.0075)), cyl(0.016, clamp_h - 0.04, at=(sx(s), pole_y, rk_top + 0.008 + (clamp_h - 0.04)/2)), cyl(0.025, 0.03, at=(sx(s), pole_y, rk_top + clamp_h - 0.023))])
+
+speakers = [spk(-1), spk(1)]
+  | mat("speaker_black", color=(0.05,0.05,0.05), roughness=0.4)
+drivers = [drv(-1), drv(1)]
+  | mat("driver_grey", color=(0.45,0.45,0.47), roughness=0.3)
+speaker_plates = [plate(-1), plate(1)]
+  | mat("rubber", color=(0.12,0.12,0.12), roughness=0.9)
+speaker_mounts = [mount(-1), mount(1)]
+  | mat("mount_black", color=(0.10,0.10,0.11), metallic=0.6, roughness=0.4)
+
+# --- chair + ear-height marker ---
+chair_y = desk_front + 0.30
+chair = [cyl(0.33, 0.03, at=(room_w/2, chair_y, 0.015)),
+         cyl(0.03, 0.42, at=(room_w/2, chair_y, 0.24)),
+         cyl(0.25, 0.06, at=(room_w/2, chair_y, 0.47)),
+         box(0.45, 0.06, 0.55, at=(room_w/2, chair_y + 0.25, 0.80))]
+  | mat("chair", color=(0.25,0.30,0.38), roughness=0.7)
+ear = sphere(0.09, at=(room_w/2, chair_y, head_z))
+  | mat("ear_marker", color=(0.95,0.35,0.25), alpha=0.6)
+
+# --- check: rack bay door (hinged on the room side) swinging open 20-90 deg vs the lift frame ---
+_dl = rack_len - 0.006
+_hy = y_rack0 + rack_len - 0.003
+rack_door_swing = union([box(0.02, _dl, carc_h - 0.006 - a*0.0001) | rot(0, 0, a) | move(ret_d + 0.5*_dl*sin(a*pi/180), _hy - 0.5*_dl*cos(a*pi/180), carc_h/2) for a in [20, 40, 60, 75, 90]])
+clearance(rack_door_swing, lift_frame)
+clearance(rack_door_swing, lift_top)
+del("rack_door_swing")
+
+# --- orientation: everything above is built with y = distance from the main wall.
+#     Flip so the main wall sits at y = room_d and you face +y while seated:
+#     the left wall (x = 0) is then really on your left, as in the sketch. ---
+def flip(m) = m | scale(1, -1, 1) | move(0, room_d, 0)
+wall_back = flip(wall_back)
+wall_left = flip(wall_left)
+floor = flip(floor)
+lift_top = flip(lift_top)
+lift_frame = flip(lift_frame)
+fixed_tops = flip(fixed_tops)
+carcass = flip(carcass)
+service_panel = flip(service_panel)
+rack_door = flip(rack_door)
+drawer_fronts = flip(drawer_fronts)
+side_doors = flip(side_doors)
+cab_doors = flip(cab_doors)
+desk_rack = flip(desk_rack)
+mid_shelf = flip(mid_shelf)
+rack_gear = flip(rack_gear)
+screen = flip(screen)
+screen_stand = flip(screen_stand)
+speakers = flip(speakers)
+drivers = flip(drivers)
+speaker_plates = flip(speaker_plates)
+speaker_mounts = flip(speaker_mounts)
+chair = flip(chair)
+ear = flip(ear)
+
+clearance(speakers, screen)
+clearance(speaker_mounts, rack_gear)
+clearance(speakers, wall_back)
+clearance(speakers, desk_rack)
+clearance(lift_top, fixed_tops)
