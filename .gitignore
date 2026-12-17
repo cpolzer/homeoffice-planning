@@ -18,10 +18,10 @@ node_modules/
 npm-debug.log*
 
 # Sculta scratch output: session journals (sculta-mcp --log) and throwaway renders.
-# Curated renders/exports in sculta/renders/ stay tracked.
+# Curated renders/exports in l-desk/sculta/renders/ stay tracked.
 *.jsonl
-sculta/tmp/
-sculta/scratch/
+l-desk/sculta/tmp/
+l-desk/sculta/scratch/
 
 # Blender autosave/backup files (from .blend exports opened in Blender)
 *.blend1
@@ -35,3 +35,6 @@ sculta/scratch/
 # CAD/slicer temp files
 *.tmp
 *.bak
+
+# SolidCraft lock files (desk-rack/)
+.~*.lock
