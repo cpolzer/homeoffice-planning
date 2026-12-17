@@ -30,7 +30,7 @@ The red sphere marks ear height: about 1.17 m seated, 1.60 m standing.
   storage facing into the room: a UPS/power corner, a 19" rack bay, four drawers and a two-door cabinet.
 - **Right wing:** a two-door cabinet with shelves.
 - **On the lift desk:** the desk rack unit from
-  [cpolzer/homeoffice-planning](https://github.com/cpolzer/homeoffice-planning) (1422 × 380 × 216 mm
+  [`../desk-rack`](../desk-rack/README.md) (1422 × 380 × 216 mm
   birch ply, 2 × 4HE rack bays, middle shelf), with a 49" 32:9 screen on top.
 - **Speakers:** IK Multimedia iLoud MTM MKII on Roadworx Monitor Speaker Stand Clamps, clamped to
   the rack unit's top board from its open back. They move with the lift and stand above the screen.

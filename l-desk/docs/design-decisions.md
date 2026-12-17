@@ -14,7 +14,7 @@ The current state is v6. See the [README](../README.md) for renders and the dime
   - reuse the electric lift in the centre
   - cabinets with doors and dividers rather than drawer boxes, with some drawers on the left
   - space for 19" rack gear
-  - the desk rack unit from [homeoffice-planning](https://github.com/cpolzer/homeoffice-planning) on the desk
+  - the [desk rack unit](../../desk-rack/README.md) on the desk
   - room for the iLoud MTM MKII speakers
 - The layout comes from the hand sketch [`briefing.drawio.svg`](../briefing.drawio.svg). It isn't
   drawn to scale, so the written dimensions count.
@@ -61,7 +61,7 @@ The right wing gets a two-door cabinet with shelves (0.78 wide, 0.58 deep). The 
 what goes there; this is the modeller's call.
 
 ### Desk rack unit at full size, on the lift desk
-The repo design was built for a 1.20 m desk with the screen on top: 1422 mm wide, which overhangs
+The [desk rack unit design](../../desk-rack/README.md) was built for a 1.20 m desk with the screen on top: 1422 mm wide, which overhangs
 the 1.20 m desk by 111 mm on each side. It's used unchanged: three 450 mm bays (4HE rack / middle
 shelf / 4HE rack).
 

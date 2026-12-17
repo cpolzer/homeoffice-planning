@@ -1,9 +1,10 @@
 # AGENTS.md
 
-Guidance for AI agents (and people) working in this repo. The project is the planning of a custom L-shaped
+Guidance for AI agents (and people) working in this folder (`l-desk/`). The project is the planning of a custom L-shaped
 home-office desk, modelled with **Sculta**. Read [README.md](README.md) for the current state and
 [docs/design-decisions.md](docs/design-decisions.md) for why it looks the way it does. Don't re-ask what
-is already decided there.
+is already decided there. All paths below are relative to `l-desk/`. The desk rack unit that sits on
+the lift desk is its own project in [`../desk-rack/`](../desk-rack/README.md) (SolidCraft).
 
 ## Working with the user
 
